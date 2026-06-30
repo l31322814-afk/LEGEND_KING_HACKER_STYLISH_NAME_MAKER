@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>THE LEGEND KING HACKER | Style Master VIP</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@1,900&display=swap');
+        body { background: #050505; color: white; font-family: 'Courier New', Courier, monospace; }
+        .neon-title { font-family: 'Poppins', sans-serif; color: #ff1e1e; text-shadow: 0 0 15px rgba(255, 30, 30, 0.5); font-style: italic; }
+        .card-vip { background: #0a0a0a; border: 1px solid #1a1a1a; border-radius: 25px; }
+        .style-item { background: #0f0f0f; border: 1px solid #222; border-left: 3px solid #ff1e1e; transition: 0.3s; }
+        .style-item:hover { transform: scale(1.02); border-color: #ff1e1e; }
+        .locked-screen { position: fixed; inset: 0; background: #050505; z-index: 1000; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; }
+    </style>
+</head>
+<body class="p-4 flex flex-col items-center min-h-screen">
+
+    <div id="lockScreen" class="locked-screen text-center">
+        <h1 class="text-4xl font-black neon-title uppercase italic mb-10">THE LEGEND KING HACKER</h1>
+        <div class="bg-zinc-950 border border-zinc-800 p-10 rounded-[40px] w-full max-w-sm">
+            <p class="text-[10px] text-red-600 font-black mb-6 tracking-widest uppercase">⚠️ Follow to Unlock Tool</p>
+            <a href="https://whatsapp.com/channel/0029VbCXi879sBIDA6IIEH1Y" target="_blank" onclick="unlock()" 
+               class="block bg-green-600 hover:bg-green-700 py-5 rounded-2xl font-black text-sm transition-all animate-bounce">
+                📢 FOLLOW WHATSAPP CHANNEL
+            </a>
+        </div>
+    </div>
+
+    <div id="mainTool" class="hidden w-full max-w-sm flex flex-col items-center animate-fadeIn">
+        <div class="text-center mt-8 mb-6">
+            <h1 class="text-4xl font-black neon-title uppercase italic">THE LEGEND KING HACKER</h1>
+            <p class="text-[9px] text-zinc-600 tracking-[0.4em] mt-2 font-bold uppercase italic">Stylish Name Maker Pro</p>
+        </div>
+
+        <div class="w-full card-vip p-6 mb-6">
+            <input type="text" id="nameInp" placeholder="Type Your Name..." 
+                   class="w-full bg-black border-2 border-zinc-800 p-4 rounded-xl text-center text-red-500 font-black tracking-widest focus:border-red-600 outline-none mb-6">
+            
+            <div class="grid grid-cols-2 gap-4">
+                <button onclick="generate('wa')" class="bg-zinc-900 border border-zinc-800 p-4 rounded-xl flex flex-col items-center group active:scale-95 transition-all">
+                    <span class="text-2xl mb-1">💬</span>
+                    <span class="text-[9px] font-black text-green-500 uppercase">WhatsApp Style</span>
+                </button>
+                <button onclick="generate('tk')" class="bg-zinc-900 border border-zinc-800 p-4 rounded-xl flex flex-col items-center group active:scale-95 transition-all">
+                    <span class="text-2xl mb-1">🎵</span>
+                    <span class="text-[9px] font-black text-red-500 uppercase">TikTok Style</span>
+                </button>
+            </div>
+        </div>
+
+        <div id="resArea" class="w-full space-y-3 pb-20"></div>
+    </div>
+
+    <script>
+        function unlock() {
+            setTimeout(() => {
+                document.getElementById('lockScreen').style.display = 'none';
+                document.getElementById('mainTool').classList.remove('hidden');
+            }, 3000);
+        }
+
+        // Font Character Mapping for TikTok Styles
+        const fonts = {
+            bubble: {a:'ⓐ',b:'ⓑ',c:'ⓒ',d:'ⓓ',e:'ⓔ',f:'ⓕ',g:'ⓖ',h:'ⓗ',i:'ⓘ',j:'ⓙ',k:'ⓚ',l:'ⓛ',m:'ⓜ',n:'ⓝ',o:'ⓞ',p:'ⓟ',q:'ⓠ',r:'ⓡ',s:'ⓢ',t:'ⓣ',u:'ⓤ',v:'ⓥ',w:'ⓦ',x:'ⓧ',y:'ⓨ',z:'ⓩ'},
+            bold: {a:'𝗮',b:'𝗯',c:'𝗰',d:'𝗱',e:'𝗲',f:'𝗳',g:'𝗴',h:'𝗵',i:'𝗶',j:'𝗷',k:'𝗸',l:'𝗹',m:'𝗺',n:'𝗻',o:'𝗼',p:'𝗽',q:'𝗾',r:'𝗿',s:'𝘀',t:'𝘁',u:'𝘂',v:'𝘃',w:'𝘄',x:'𝘅',y:'𝘆',z:'𝘇'}
+        };
+
+        function mapFont(text, set) {
+            return text.toLowerCase().split('').map(c => set[c] || c).join('');
+        }
+
+        function generate(mode) {
+            const name = document.getElementById('nameInp').value || "THE LEGEND KING HACKER";
+            const res = document.getElementById('resArea');
+            res.innerHTML = "";
+
+            // Style Libraries
+            const waList = [
+                `꧁༒ ${name} ༒꧂`, `★彡 ${name} 彡★`, `『 ${name} 』`, `⚡︎ ${name} ⚡︎`, `☠︎︎ ${name} ☠︎︎`,
+                `☬ ${name} ☬`, `〆 ${name} 〆`, `々 ${name} 々`, `⚔️ ${name} ⚔️`, `亗 ${name} 亗`,
+                `❤️ ${name} ❤️`, `✨ ${name} ✨`, `👑 ${name} 👑`, `🔥 ${name} 🔥`, `🌸 ${name} 🌸`,
+                `💎 ${name} 💎`, `🧿 ${name} 🧿`, `🎯 ${name} 🎯`, `🎭 ${name} 🎭`, `🩸 ${name} 🩸`
+            ];
+
+            const tkList = [
+                mapFont(name, fonts.bubble), mapFont(name, fonts.bold).toUpperCase(),
+                `${name.split('').join(' ')}`, `⚡︎ ${name} ⚡︎`, `♩ ${name} ♩`,
+                `✦ ${name} ✦`, `✧ ${name} ✧`, `🌠 ${name} 🌠`, `🚀 ${name} 🚀`, `🎬 ${name} 🎬`,
+                `👾 ${name} 👾`, `🎈 ${name} 🎈`, `🎵 ${name} 🎵`, `🎧 ${name} 🎧`, `🛸 ${name} 🛸`
+            ];
+
+            const currentList = mode === 'wa' ? waList : tkList;
+
+            // Generating 100+ variations by mixing symbols
+            for (let i = 0; i < 100; i++) {
+                let finalStyle = currentList[i % currentList.length];
+                if (i > currentList.length) {
+                    finalStyle = `⚡︎ ${finalStyle} ⚡︎`; 
+                }
+
+                res.innerHTML += `
+                    <div class="style-item p-4 rounded-xl flex justify-between items-center shadow-lg">
+                        <span class="text-sm font-bold tracking-wide">${finalStyle}</span>
+                        <button onclick="navigator.clipboard.writeText('${finalStyle.replace(/'/g, "\\'") /* Secure string for onclick */ }'); alert('Copied!');" 
+                                class="bg-red-600 text-[8px] font-black px-4 py-2 rounded-lg active:bg-green-600 transition-colors">COPY</button>
+                    </div>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>
